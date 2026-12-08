@@ -127,35 +127,55 @@ document.getElementById("year").textContent =
 // 5. CONTACT FORM
 // =========================================
 
+(function () {
+
+    emailjs.init({
+        publicKey: "_YRN3l50J2BbBq0DI",
+    });
+
+})();
+
 const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+const submitButton = contactForm.querySelector("button");
+const buttonText = submitButton.querySelector(".button-text");
 
 contactForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    const name = document.getElementById("name").value.trim();
+    buttonText.textContent = "Sending...";
+    submitButton.disabled = true;
 
-    const email = document.getElementById("email").value.trim();
+    formStatus.textContent = "Please wait, sending your message...";
 
-    const subject = document.getElementById("subject").value.trim();
+    emailjs.sendForm(
+        "service_wlfmu0r",
+        "template_34n5o54",
+        contactForm
+    )
+    .then(function() {
 
-    const message = document.getElementById("message").value.trim();
+        formStatus.textContent =
+            "✓ Message sent successfully! Thank you for contacting me.";
 
-    const recipient = "mdsharierhossaintonmoy@gmail.com";
+        contactForm.reset();
 
-    const emailSubject = encodeURIComponent(subject);
+        buttonText.textContent = "Send Message";
+        submitButton.disabled = false;
 
-    const emailBody = encodeURIComponent(
-        "Hello Md Sharier Hossain Tonmoy,\n\n" +
-        message +
-        "\n\nSender Name: " + name +
-        "\nSender Email: " + email
-    );
+    })
+    .catch(function(error) {
 
-    const mailtoLink =
-        `mailto:${recipient}?subject=${emailSubject}&body=${emailBody}`;
+        console.error("EmailJS Error:", error);
 
-    window.location.href = mailtoLink;
+        formStatus.textContent =
+            "Something went wrong. Please try again.";
+
+        buttonText.textContent = "Send Message";
+        submitButton.disabled = false;
+
+    });
 
 });
 

@@ -585,123 +585,45 @@
 
 
         <!-- CONTACT SECTION -->
-        <section class="contact section" id="contact">
+ <form class="contact-form reveal" id="contact-form">
 
-            <div class="container">
+    <div class="form-row">
+        <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="from_name"
+                   placeholder="Enter your name" required>
+        </div>
 
-                <div class="section-heading reveal">
-                    <span class="section-label">GET IN TOUCH</span>
-                    <h2>Let's <span>Connect</span></h2>
-                    <p>Have an opportunity or project? Feel free to contact me.</p>
-                </div>
+        <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="from_email"
+                   placeholder="Enter your email" required>
+        </div>
+    </div>
 
-                <div class="contact-grid">
+    <div class="form-group">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject"
+               placeholder="What is this about?" required>
+    </div>
 
-                    <div class="contact-info reveal">
+    <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" rows="6"
+                  placeholder="Write your message here..."
+                  required></textarea>
+    </div>
 
-                        <h3>Let's Start a Conversation</h3>
+    <button type="submit" class="primary-button submit-button">
+        <span class="button-text">Send Message</span>
+        <i class="fa-solid fa-paper-plane"></i>
+    </button>
 
-                        <p>
-                            I'm always interested in connecting with new people,
-                            exploring opportunities, and discussing creative ideas.
-                        </p>
+    <p class="form-note" id="form-status" aria-live="polite">
+        Your message will be delivered directly to my inbox.
+    </p>
 
-                        <a href="mailto:mdsharierhossaintonmoy@gmail.com" class="contact-item">
-                            <div class="contact-icon">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <div>
-                                <span>Email Me</span>
-                                <strong>mdsharierhossaintonmoy@gmail.com</strong>
-                            </div>
-                        </a>
-
-                        <a href="https://wa.me/8801861661437" target="_blank" class="contact-item">
-                            <div class="contact-icon">
-                                <i class="fa-brands fa-whatsapp"></i>
-                            </div>
-                            <div>
-                                <span>WhatsApp</span>
-                                <strong>+8801861661437</strong>
-                            </div>
-                        </a>
-
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <span>Location</span>
-                                <strong>Mymensingh, Bangladesh</strong>
-                            </div>
-                        </div>
-
-                        <div class="contact-socials">
-
-                            <a href="https://www.linkedin.com/in/md-sharier-hossain-tonmoy-b80922451/" target="_blank" aria-label="LinkedIn">
-                                <i class="fa-brands fa-linkedin-in"></i>
-                            </a>
-
-                            <a href="https://www.facebook.com/share/19T7TzucRR/" target="_blank" aria-label="Facebook">
-                                <i class="fa-brands fa-facebook-f"></i>
-                            </a>
-
-                            <a href="https://www.fiverr.com/md_sharier" target="_blank" aria-label="Fiverr">
-                                <i class="fa-solid fa-briefcase"></i>
-                            </a>
-
-                        </div>
-
-                    </div>
-
-
-                    <form class="contact-form reveal" id="contact-form">
-
-                        <div class="form-row">
-
-                            <div class="form-group">
-                                <label for="name">Your Name</label>
-                                <input type="text" id="name" name="name"
-                                       placeholder="Enter your name" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="email">Your Email</label>
-                                <input type="email" id="email" name="email"
-                                       placeholder="Enter your email" required>
-                            </div>
-
-                        </div>
-
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject"
-                                   placeholder="What is this about?" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Your Message</label>
-                            <textarea id="message" name="message" rows="6"
-                                      placeholder="Write your message here..."
-                                      required></textarea>
-                        </div>
-
-                        <button type="submit" class="primary-button submit-button">
-                            Send Message
-                            <i class="fa-solid fa-paper-plane"></i>
-                        </button>
-
-                        <p class="form-note">
-                            This form opens your email application to send your message.
-                        </p>
-
-                    </form>
-
-                </div>
-
-            </div>
-
-        </section>
+</form>
 
     </main>
 
@@ -726,7 +648,7 @@
 
     </footer>
 
-
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="script.js"></script>
 
 </body>
